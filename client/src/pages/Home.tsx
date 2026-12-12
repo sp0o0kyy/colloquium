@@ -277,23 +277,52 @@ export default function Home() {
                 <ArrowRight size={17} />
               </button>
             </div>
-            <div className="hero-visual" aria-label="Прогресс по маршруту">
+            <div
+              className="hero-visual"
+              role="img"
+              aria-label={`На маршруте изучено ${completedCount} из ${topics.length} тем`}
+            >
               <div className="hero-visual-top">
-                <span>МАРШРУТ</span>
-                <span>{String(completedCount).padStart(2, "0")} / 21</span>
+                <span>ТВОЙ МАРШРУТ</span>
+                <span>{String(completedCount).padStart(2, "0")} / {topics.length}</span>
               </div>
-              <svg className="growth-chart" viewBox="0 0 300 138" role="img" aria-label="Схематичный график роста сложности алгоритмов">
-                <path className="chart-grid" d="M8 20H292 M8 60H292 M8 100H292 M8 130H292" />
-                <path className="chart-line-soft" d="M12 116 C65 112 90 107 126 96 S181 70 207 52 S252 23 288 12" />
-                <path className="chart-line" d="M12 116 C65 112 90 107 126 96 S181 70 207 52 S252 23 288 12" />
-                <circle cx="126" cy="96" r="4" />
-                <circle cx="207" cy="52" r="4" />
-                <circle cx="288" cy="12" r="4" />
-                <text x="10" y="135">O(1)</text>
-                <text x="231" y="135">O(n²)</text>
-              </svg>
+              <div className="journey-scene" aria-hidden="true">
+                <svg className="journey-road" viewBox="0 0 340 120" preserveAspectRatio="none">
+                  <path className="journey-path-underlay" d="M25 82 H315" />
+                  <path className="journey-path" d="M25 82 H315" />
+                  <path className="journey-flag-pole" d="M25 82 V52 M315 82 V52" />
+                  <path className="journey-flag journey-flag-start" d="M25 52 L39 57 L25 63 Z" />
+                  <path className="journey-flag journey-flag-end" d="M315 52 L329 57 L315 63 Z" />
+                  {topics.map((topic, index) => {
+                    const x = 25 + (index / (topics.length - 1)) * 290;
+                    const isDone = completed.includes(topic.id);
+                    return (
+                      <circle
+                        key={topic.id}
+                        className={`journey-stop${isDone ? " is-done" : ""}`}
+                        cx={x}
+                        cy="82"
+                        r="2.5"
+                      />
+                    );
+                  })}
+                </svg>
+                <div
+                  className="journey-traveler"
+                  style={{ left: `${7.35 + (completedCount / topics.length) * 85.3}%` }}
+                >
+                  <svg className="traveler-svg" viewBox="0 0 34 46">
+                    <g className="traveler-figure">
+                      <circle className="traveler-head" cx="17" cy="6.5" r="5" />
+                      <path d="M17 13 L17 27 M17 17 L8 23 M17 17 L25 22 M17 27 L10 40 M17 27 L25 39" />
+                      <path className="traveler-backpack" d="M21 14 Q27 14 27 20 L25 25" />
+                      <path d="M7 23 L5 25 M24 39 L28 40 M10 40 L7 41" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
               <div className="hero-visual-bottom">
-                <span>от идеи</span><span className="visual-dash" /><span>до алгоритма</span>
+                <span>СТАРТ</span><span className="visual-dash" /><span>ФИНИШ</span>
               </div>
             </div>
           </section>
