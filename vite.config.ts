@@ -169,8 +169,12 @@ function vitePluginPublicPlatformConfig(): Plugin {
 }
 
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
+const isGitHubPagesBuild = process.env.GH_PAGES === "true";
+const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "colloquium";
+const base = isGitHubPagesBuild ? `/${repositoryName}/` : "/";
 
 export default defineConfig({
+  base,
   plugins,
   resolve: {
     alias: {
