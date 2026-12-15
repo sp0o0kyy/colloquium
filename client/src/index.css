@@ -263,3 +263,54 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .page-turn span { font-size: 9px; }
   .site-footer { font-size: 7px; }
 }
+
+
+.study-mode-tabs { display: flex; flex-direction: column; gap: 15px; margin-top: 22px; }
+.study-mode-list { display: inline-flex; width: fit-content; max-width: 100%; height: auto; gap: 4px; padding: 4px; border: 1px solid #deded3; border-radius: 9px; background: #efeee5; }
+.study-mode-trigger { min-height: 36px; padding: 0 15px; border-radius: 6px; color: #6e756c; font-size: 10px; }
+.study-mode-trigger[data-state="active"] { background: var(--paper-light); color: var(--pine-dark); box-shadow: 0 1px 4px rgba(31, 55, 39, .1); }
+.study-mode-trigger:focus-visible { outline: 3px solid rgba(216, 121, 69, .62); outline-offset: 2px; }
+.study-mode-content { width: 100%; }
+.preparation-panel { margin-top: 1px; padding: clamp(21px, 3.6vw, 36px); border: 1px solid #dedfd3; border-radius: 15px; background: var(--paper-light); }
+.preparation-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.preparation-copy { max-width: 610px; }
+.preparation-kicker, .ticket-result-kicker { color: #8b9086; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+.preparation-copy h2 { margin: 10px 0 9px; color: #20382d; font: 500 clamp(24px, 3vw, 34px)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
+.preparation-copy p { max-width: 550px; margin: 0; color: #696f67; font-size: 12px; line-height: 1.7; }
+.ticket-generate-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 9px; min-height: 40px; margin-top: 18px; padding: 0 15px; border: 0; border-radius: 8px; background: var(--pine); color: #fffdf6; font-size: 10px; font-weight: 600; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.ticket-generate-button:hover { background: var(--pine-dark); transform: translateY(-1px); }
+.ticket-generate-button:focus-visible { outline: 3px solid rgba(216, 121, 69, .62); outline-offset: 3px; }
+.ticket-empty-state { display: flex; align-items: center; gap: 12px; min-height: 88px; margin-top: 27px; padding: 17px; border: 1px dashed #d9ddd2; border-radius: 10px; background: #f8f7f0; }
+.ticket-empty-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 10px; background: #e8eee5; color: var(--pine); }
+.ticket-empty-state p { max-width: 420px; margin: 0; color: #747b72; font-size: 11px; line-height: 1.6; }
+.ticket-result { margin-top: 29px; }
+.ticket-result-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
+.ticket-result-heading h3 { margin: 4px 0 0; color: #20382d; font: 500 22px/1.15 Georgia, serif; }
+.ticket-result-count { padding-bottom: 3px; color: #8b9086; font-size: 9px; white-space: nowrap; }
+.ticket-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.ticket-question { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-content: start; gap: 13px; min-width: 0; padding: 17px 16px 18px; border: 1px solid #e0e1d7; border-radius: 10px; background: #f8f7f0; }
+.ticket-question-index { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px 10px 10px 3px; background: var(--pine); color: #fffdf6; font: 500 14px Georgia, serif; }
+.ticket-question-content { min-width: 0; }
+.ticket-category { display: block; margin: 1px 0 4px; color: #9a684b; font-size: 8px; font-weight: 700; line-height: 1.45; letter-spacing: .07em; text-transform: uppercase; }
+.ticket-question-content h4 { margin: 0; color: #20382d; font: 500 20px/1.2 Georgia, serif; }
+.ticket-question-content ol { margin: 14px 0 0; padding-left: 18px; color: #485249; font-size: 11px; line-height: 1.65; }
+.ticket-question-content li { padding-left: 3px; }
+.ticket-question-content li + li { margin-top: 10px; }
+.ticket-question-content li::marker { color: var(--honey); font-weight: 700; }
+@media (max-width: 600px) {
+  .study-mode-tabs { gap: 12px; margin-top: 18px; }
+  .study-mode-list { width: 100%; }
+  .study-mode-trigger { min-height: 38px; }
+  .preparation-panel { padding: 20px 16px; }
+  .preparation-intro { flex-direction: column; gap: 13px; }
+  .preparation-copy h2 { margin-top: 8px; font-size: 27px; }
+  .preparation-copy p { font-size: 11px; }
+  .ticket-generate-button { width: 100%; margin-top: 2px; }
+  .ticket-empty-state { align-items: flex-start; min-height: 0; margin-top: 20px; padding: 14px; }
+  .ticket-empty-state p { padding-top: 1px; }
+  .ticket-result { margin-top: 24px; }
+  .ticket-questions { grid-template-columns: minmax(0, 1fr); }
+  .ticket-question { padding: 15px 13px; }
+  .ticket-result-heading h3 { font-size: 21px; }
+  .ticket-result-count { font-size: 8px; }
+}

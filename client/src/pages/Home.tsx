@@ -13,6 +13,8 @@ import { topics } from "@/data/topics";
 import { quizzes } from "@/data/quizzes";
 import SelfCheck from "@/components/SelfCheck";
 import TopicContent from "@/components/TopicContent";
+import Preparation from "@/components/Preparation";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const PROGRESS_KEY = "algostudy.progress.v1";
 type Topic = (typeof topics)[number];
@@ -138,6 +140,7 @@ export default function Home() {
   const [completed, setCompleted] = useState(getStoredProgress);
   const [search, setSearch] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [activeView, setActiveView] = useState<"topics" | "preparation">("topics");
 
   useEffect(() => {
     try {
@@ -171,6 +174,7 @@ export default function Home() {
 
   const selectTopic = (id: number) => {
     setSelectedId(id);
+    setActiveView("topics");
     setMobileNavOpen(false);
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     window.scrollTo({ top: 0, behavior });
@@ -327,6 +331,21 @@ export default function Home() {
             </div>
           </section>
 
+          <Tabs
+            value={activeView}
+            onValueChange={(value) => {
+              if (value === "topics" || value === "preparation") {
+                setActiveView(value);
+              }
+            }}
+            className="study-mode-tabs"
+          >
+            <TabsList className="study-mode-list" aria-label="Режим подготовки">
+              <TabsTrigger value="topics" className="study-mode-trigger">Конспект</TabsTrigger>
+              <TabsTrigger value="preparation" className="study-mode-trigger">Подготовка</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="topics" className="study-mode-content">
           <div className="section-strip">
             <div>
               <span className="section-strip-kicker">СЕЙЧАС ЧИТАЕШЬ</span>
@@ -378,7 +397,13 @@ export default function Home() {
                 <ArrowRight size={17} />
               </button>
             )}
-          </nav>
+            </nav>
+
+            </TabsContent>
+            <TabsContent value="preparation" className="study-mode-content">
+              <Preparation />
+            </TabsContent>
+          </Tabs>
 
           <footer className="site-footer">
             <span>КОНСПЕКТ К КОЛЛОКВИУМУ · 10 КЛАСС</span>
